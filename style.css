@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: #1a1a1a;
+  overflow: hidden;
+  font-family: sans-serif;
+}
+
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.canvas-wrapper {
+  position: relative;
+  display: inline-block;
+  line-height: 0;
+}
+
+#gameCanvas {
+  display: block;
+  background-color: #222;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  border: 2px solid #333;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* বামদিকে নিচের কোণে আর্চার ও ক্যানন সিলেক্ট বাটন */
+.unit-selector {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.unit-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 74px;
+  padding: 6px;
+  background: rgba(20, 28, 36, 0.85);
+  border: 3px solid #7f8c8d;
+  border-radius: 14px;
+  color: #ecf0f1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.unit-btn img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  margin-bottom: 4px;
+}
+
+.unit-btn.active {
+  border-color: #ffd700;
+  background: linear-gradient(180deg, rgba(46, 204, 113, 0.35) 0%, rgba(20, 28, 36, 0.92) 100%);
+  box-shadow: 0 0 16px rgba(255, 215, 0, 0.65);
+  transform: scale(1.06);
+}
+
+.unit-btn:active {
+  transform: scale(0.94);
+}
+
+/* ডানদিকে নিচের কোণে FIRE বাটন */
+#fireBtn {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  padding: 14px 28px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  background: linear-gradient(180deg, #ff512f 0%, #dd2476 100%);
+  border: 3px solid #ffd700;
+  border-radius: 50px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.08s ease, filter 0.15s ease;
+}
+
+#fireBtn:hover {
+  filter: brightness(1.1);
+}
+
+#fireBtn:active {
+  transform: scale(0.92);
+}
+
+#fireBtn.reloading {
+  opacity: 0.65;
+  filter: grayscale(0.4);
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .unit-selector {
+    left: 12px;
+    bottom: 12px;
+    gap: 8px;
+  }
+
+  .unit-btn {
+    width: 58px;
+    height: 58px;
+    border-width: 2px;
+    border-radius: 10px;
+    font-size: 9px;
+  }
+
+  .unit-btn img {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 2px;
+  }
+
+  #fireBtn {
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 20px;
+    font-size: 15px;
+    border-width: 2px;
+  }
+}
