@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Castle Defense 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+      <!-- বামদিকে নিচে ইউনিট সিলেক্টর -->
+      <div class="unit-selector" id="unitSelector">
+        <button id="selectCannonBtn" class="unit-btn active" type="button" title="Select Cannon">
+          <img src="assets/CANNON.png" alt="Cannon">
+          <span>CANNON</span>
+        </button>
+        <button id="selectArcherBtn" class="unit-btn" type="button" title="Select Archer">
+          <img src="assets/archer.png" alt="Archer">
+          <span>ARCHER</span>
+        </button>
+        <button id="selectCavalryBtn" class="unit-btn" type="button" title="Summon Cavalry">
+          <img src="assets/icon_cavalry.png" alt="Cavalry">
+          <span>CAVALRY</span>
+        </button>
+        <button id="selectInfantryBtn" class="unit-btn" type="button" title="Summon Infantry">
+          <img src="assets/icon_infantry.png" alt="Infantry">
+          <span>INFANTRY</span>
+        </button>
+      </div>
+
+      <!-- ডানদিকে নিচে অ্যাকশন বাটন -->
+      <div class="action-buttons" id="actionButtons">
+        <button id="summonBtn" class="action-btn summon" type="button">SUMMON</button>
+        <button id="fireBtn" class="action-btn fire" type="button">FIRE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
